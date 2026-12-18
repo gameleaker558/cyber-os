@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberOS - Web Konsol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="tabs">
+      <div class="tab active">Sistem &amp; Araçlar</div>
+      <div class="tab">Portfolyo</div>
+    </div>
+    <div class="status-bar">
+      <div class="profile-badge">● Geliştirici Modu</div>
+      <div id="clock">00:00</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="cards-row">
+      <div class="card selected" onclick="selectApp(0)">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Android Sanal OS</div>
+      </div>
+      <div class="card" onclick="selectApp(1)">
+        <div class="card-icon">🍏</div>
+        <div class="card-title">Nugget iOS Tool</div>
+      </div>
+      <div class="card" onclick="selectApp(2)">
+        <div class="card-icon">🎮</div>
+        <div class="card-title">Refleks Oyunu</div>
+      </div>
+      <div class="card" onclick="selectApp(3)">
+        <div class="card-icon">👨‍💻</div>
+        <div class="card-title">Hakkımda</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hero-info">
+    <div class="hero-title" id="hero-title">Android Sanal OS</div>
+    <div class="hero-desc" id="hero-desc">Tarayıcı içinde çalışan etkileşimli Android ortamı. Mini uygulamaları test edin ve sistem bilgilerini görüntüleyin.</div>
+    <button class="btn-launch" onclick="openCurrentApp()">Başlat</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">Kapat (ESC)</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
