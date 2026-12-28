@@ -14,13 +14,13 @@ function cycleTheme() { playTone(520, 0.1); themeIdx = (themeIdx + 1) % themes.l
 
 const apps = [
   { title: "Google Cloud Shell", desc: "Kendi Google hesabınızla gerçek Linux sanal makinesine (VM) bağlanın.", render: () => renderCloudShell() },
-  { title: "Canlı BTC Borsa", desc: "TradingView destekli canlı Bitcoin, Ethereum, Solana, Dolar/TL ve Altın grafikleri.", render: () => '<h2>₿ TradingView Canlı Piyasalar</h2><div id="btc-box" style="margin-top:12px;min-height:360px;"></div>' },
+  { title: "Canlı BTC Borsa", desc: "Binance WebSocket canlı akışı ve TradingView destekli piyasa grafikleri.", render: () => '<h2>₿ TradingView Canlı Piyasalar</h2><div id="btc-box" style="margin-top:12px;min-height:380px;"></div>' },
   { title: "Yılan Oyunu", desc: "Yön tuşlarıyla (↑ ↓ ← →) yılanı yönlendirin ve yemleri toplayın.", render: () => '<h2>🐍 Siber Yılan — Skor: <span id="snake-score">0</span></h2><canvas id="snake-cv" width="320" height="320" style="background:#070202;border:2px solid #ef4444;border-radius:12px;display:block;margin:10px auto 0;"></canvas>' },
-  { title: "AI Agent Studio", desc: "AI kodlama ajanları için hazır sistem komutları ve prompt üreteci.", render: () => '<h2>🤖 AI Agent Stüdyosu</h2><select id="agent-role" onchange="genPrompt()" style="width:100%;padding:8px;margin-top:10px;border-radius:8px;background:#260a0a;color:#fff;border:1px solid #ef4444;"><option value="code">Kodlama Ajanı</option><option value="sec">Güvenlik Denetçisi</option></select><div class="plist-output" id="prompt-out"></div><button onclick="copyPrompt()" style="margin-top:10px;background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">📋 Kopyala</button>' },
+  { title: "Claude & MCP Studio", desc: "Claude Max / Claude Code ajanları için CLAUDE.md ve MCP yapılandırma üreteci.", render: () => renderClaudeMCP() },
   { title: "Android 16 OS", desc: "Tarayıcı içinde çalışan etkileşimli Android 16 ortamı.", render: () => '<h2>📱 Android 16 OS</h2><div class="phone-frame"><div style="text-align:center;font-size:0.8rem;color:#fca5a5;">Android 16 • 12GB RAM</div><div id="android-screen" style="background:#090202;flex:1;margin:8px 0;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;">Uygulama seçin</div><div class="android-apps"><div class="app-icon" onclick="openCalc()">🧮<br>Hesap</div><div class="app-icon" onclick="openNotes()">📝<br>Notlar</div><div class="app-icon" onclick="runAndroid(\'Linux 6.8\')">💻<br>Sistem</div></div></div>' },
   { title: "Nugget iOS Tool", desc: "MobileGestalt yapılandırma düzenleyicisi ve .plist indirici.", render: () => '<h2>🍏 Nugget iOS Tool</h2><div class="tweak-item"><span>Dynamic Island</span><input type="checkbox" id="t1" onchange="updatePlist()" checked></div><div class="tweak-item"><span>Apple Intelligence</span><input type="checkbox" id="t2" onchange="updatePlist()"></div><div class="plist-output" id="plist-box"></div><button onclick="downloadPlist()" style="margin-top:10px;background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">⬇️ .plist İndir</button>' },
   { title: "Kripto & Kod", desc: "Base64 şifreleme ve güçlü parola üretici.", render: () => '<h2>🔐 Kripto & Parola</h2><input id="crypto-in" placeholder="Metin..." style="width:100%;padding:8px;border-radius:8px;background:#260a0a;color:#fff;border:1px solid #ef4444;margin-top:10px;"><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="doBase64(true)" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:8px;">Şifrele</button><button onclick="genPass()" style="background:#7f1d1d;color:#fff;border:none;padding:6px 12px;border-radius:8px;">🔑 Şifre</button></div><div class="plist-output" id="crypto-out">Hazır...</div>' },
-  { title: "Sistem Monitörü", desc: "Cihazınızın donanım bilgilerini canlı izleyin.", render: () => '<h2>📊 Sistem Monitörü</h2><div class="plist-output">Kullanıcı : gameleaker558\nÇekirdek  : ' + (navigator.hardwareConcurrency || '?') + '\nEkran     : ' + screen.width + 'x' + screen.height + '</div>' },
+  { title: "Sistem & Repo Vitrin", desc: "Canlı GitHub proje istatistikleri ve cihaz donanım monitörü.", render: () => '<h2>📊 GitHub Proje & Donanım Monitörü</h2><div class="plist-output" id="repo-stats-box">GitHub istatistikleri yükleniyor...</div><div class="plist-output">Çekirdek: ' + (navigator.hardwareConcurrency || '?') + ' | Ekran: ' + screen.width + 'x' + screen.height + '</div>' },
   { title: "Refleks Oyunu", desc: "Kırmızı hedeflere en hızlı şekilde tıklayarak puan toplayın.", render: () => '<h2>🎯 Refleks — Skor: <span id="score">0</span></h2><div id="game-area"><div id="target" onclick="hitTarget()"></div></div>' }
 ];
 
@@ -30,13 +30,12 @@ function openCurrentApp() {
   playTone(660, 0.12); document.getElementById('modal-content').innerHTML = apps[currentIndex].render(); document.getElementById('modal').classList.add('open');
   if (currentIndex === 1) loadTradingView();
   if (currentIndex === 2) startSnake();
-  if (currentIndex === 3) genPrompt();
+  if (currentIndex === 3) showMcpFile('claude');
   if (currentIndex === 5) updatePlist();
+  if (currentIndex === 7) loadRepoStats();
   if (currentIndex === 8) { score = 0; moveTarget(); }
 }
 function closeModal() { if (snakeLoop) { clearInterval(snakeLoop); snakeLoop = null; } document.getElementById('modal').classList.remove('open'); }
-function genPrompt() { const m = { code: "Temiz, modüler web kodu yaz.", sec: "Koddaki güvenlik açıklarını tespit et." }; document.getElementById('prompt-out').innerText = m[document.getElementById('agent-role').value]; }
-function copyPrompt() { navigator.clipboard.writeText(document.getElementById('prompt-out').innerText); alert('Kopyalandı!'); }
 function doBase64(enc) { const v = document.getElementById('crypto-in').value; document.getElementById('crypto-out').innerText = enc ? btoa(unescape(encodeURIComponent(v))) : v; }
 function genPass() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%'; let p = ''; for (let i = 0; i < 16; i++) p += c[Math.floor(Math.random() * c.length)]; document.getElementById('crypto-out').innerText = p; }
 function runAndroid(t) { document.getElementById('android-screen').innerText = t; }
