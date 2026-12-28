@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberOS - Web Konsol</title>
+  <title>CyberOS 2.0 - Web Konsol</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="main-body">
   <header>
     <div class="tabs">
       <div class="tab active">Sistem &amp; Araçlar</div>
-      <div class="tab">Portfolyo</div>
+      <div class="tab" onclick="cycleTheme()" style="opacity:0.85;">🎨 Tema Değiştir</div>
     </div>
     <div class="status-bar">
-      <div class="profile-badge">● Geliştirici Modu</div>
+      <div class="profile-badge">👤 gameleaker558</div>
       <div id="clock">00:00</div>
     </div>
   </header>
@@ -22,7 +22,7 @@
     <div class="cards-row">
       <div class="card selected" onclick="selectApp(0)">
         <div class="card-icon">📱</div>
-        <div class="card-title">Android Sanal OS</div>
+        <div class="card-title">Android 16 OS</div>
       </div>
       <div class="card" onclick="selectApp(1)">
         <div class="card-icon">🍏</div>
@@ -34,14 +34,14 @@
       </div>
       <div class="card" onclick="selectApp(3)">
         <div class="card-icon">👨‍💻</div>
-        <div class="card-title">Hakkımda</div>
+        <div class="card-title">Portfolyo</div>
       </div>
     </div>
   </main>
 
   <div class="hero-info">
-    <div class="hero-title" id="hero-title">Android Sanal OS</div>
-    <div class="hero-desc" id="hero-desc">Tarayıcı içinde çalışan etkileşimli Android ortamı. Mini uygulamaları test edin ve sistem bilgilerini görüntüleyin.</div>
+    <div class="hero-title" id="hero-title">Android 16 OS</div>
+    <div class="hero-desc" id="hero-desc">Tarayıcı içinde çalışan etkileşimli Android 16 ortamı. Hesap makinesi, not defteri ve sistem araçlarını kullanın.</div>
     <button class="btn-launch" onclick="openCurrentApp()">Başlat</button>
   </div>
 
