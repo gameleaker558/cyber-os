@@ -1,26 +1,39 @@
-let snakeLoop = null, sDir = { x: 16, y: 0 };
+let snakeLoop = null, sDir = { x: 16, y: 0 }, btcWs = null;
 
 function renderCloudShell() {
+  const csBase = 'https://' + 'https://google.com';
+  const repoUrl = 'https://' + 'https://github.com';
+  const codeUrl = 'https://' + 'https://github.com';
   return '<h2>☁️ Google Cloud Shell Bağlantısı</h2>' +
-    '<p style="color:#fca5a5;margin:12px 0;">Kendi Google hesabınızla gerçek Linux sanal makinesine (VM) bağlanın:</p>' +
+    '<p style="color:#fca5a5;margin:12px 0;line-height:1.5;">Kendi Google hesabınızla ücretsiz gerçek Debian Linux bulut makinesine (VM) bağlanın:</p>' +
     '<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">' +
-    '<a href="https://google.com" target="_blank" style="background:#ef4444;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;text-align:center;">🚀 Google Cloud Shell Başlat</a>' +
-    '<a href="https://google.com" target="_blank" style="background:#7f1d1d;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;text-align:center;border:1px solid #ef4444;">📦 CyberOS Deposunu Cloud Shell İçinde Aç</a>' +
-    '<a href="https://github.com" target="_blank" style="background:#1e293b;color:#fff;text-decoration:none;padding:12px;border-radius:12px;font-weight:bold;text-align:center;">🐙 Alternatif: GitHub Codespaces Aç</a>' +
+    '<a href="' + csBase + '" target="_blank" style="background:#ef4444;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;text-align:center;">🚀 Boş Google Cloud Shell Makinesi Başlat</a>' +
+    '<a href="' + csBase + '?cloudshell_git_repo=' + repoUrl + '" target="_blank" style="background:#7f1d1d;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;text-align:center;border:1px solid #ef4444;">📦 CyberOS Deposunu Cloud Shell İçinde Aç</a>' +
+    '<a href="' + codeUrl + '" target="_blank" style="background:#1e293b;color:#fff;text-decoration:none;padding:12px;border-radius:12px;font-weight:bold;text-align:center;">🐙 Alternatif: GitHub Codespaces Başlat</a>' +
     '</div>';
 }
 
 function loadTradingView() {
   const box = document.getElementById('btc-box');
   if (!box) return;
-  box.innerHTML = '<div class="tradingview-widget-container" style="height:360px;width:100%;"><div class="tradingview-widget-container__widget" style="height:100%;width:100%;"></div></div>';
+  box.innerHTML = '<div id="live-ticker" style="background:#070202;border:1px solid #ef4444;padding:10px;border-radius:10px;margin-bottom:10px;font-family:monospace;color:#4ade80;text-align:center;">Canlı Binance Akışı Bağlanıyor...</div>' +
+    '<div class="tradingview-widget-container" style="height:350px;width:100%;"><div class="tradingview-widget-container__widget" style="height:100%;width:100%;"></div></div>';
+
+  if (btcWs) btcWs.close();
+  btcWs = new WebSocket('wss://' + 'https://binance.com');
+  btcWs.onmessage = function(ev) {
+    const d = JSON.parse(ev.data);
+    const el = document.getElementById('live-ticker');
+    if (el) el.innerText = '🔴 CANLI BTC/USDT: $' + parseFloat(d.p).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
   const s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = 'https://tradingview.com';
+  s.src = 'https://' + 'https://tradingview.com';
   s.async = true;
   s.text = JSON.stringify({
     colorTheme: "dark", dateRange: "1D", showChart: true, locale: "tr",
-    width: "100%", height: "360", isTransparent: false, showSymbolLogo: true,
+    width: "100%", height: "350", isTransparent: false, showSymbolLogo: true,
     tabs: [{
       title: "Kripto & Piyasalar",
       symbols: [
