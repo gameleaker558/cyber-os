@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberOS 3.0 - Kızıl Siber Konsol</title>
+  <title>CyberOS 4.5 - Kızıl Siber Konsol</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="main-body">
   <header>
     <div class="tabs">
-      <div class="tab active">CyberOS 3.0 • Crimson</div>
+      <div class="tab active">CyberOS 4.5 • Crimson</div>
       <div class="tab" onclick="cycleTheme()">🎨 Tema Değiştir</div>
     </div>
     <div class="status-bar">
@@ -20,36 +20,21 @@
 
   <main>
     <div class="cards-row">
-      <div class="card selected" onclick="selectApp(0)">
-        <div class="card-icon">🤖</div>
-        <div class="card-title">AI Agent Studio</div>
-      </div>
-      <div class="card" onclick="selectApp(1)">
-        <div class="card-icon">📱</div>
-        <div class="card-title">Android 16 OS</div>
-      </div>
-      <div class="card" onclick="selectApp(2)">
-        <div class="card-icon">🍏</div>
-        <div class="card-title">Nugget iOS Tool</div>
-      </div>
-      <div class="card" onclick="selectApp(3)">
-        <div class="card-icon">🔐</div>
-        <div class="card-title">Kripto & Kod</div>
-      </div>
-      <div class="card" onclick="selectApp(4)">
-        <div class="card-icon">📊</div>
-        <div class="card-title">Sistem Monitörü</div>
-      </div>
-      <div class="card" onclick="selectApp(5)">
-        <div class="card-icon">🎮</div>
-        <div class="card-title">Refleks Oyunu</div>
-      </div>
+      <div class="card selected" onclick="selectApp(0)"><div class="card-icon">💻</div><div class="card-title">Cloud Terminal</div></div>
+      <div class="card" onclick="selectApp(1)"><div class="card-icon">₿</div><div class="card-title">Canlı BTC Borsa</div></div>
+      <div class="card" onclick="selectApp(2)"><div class="card-icon">🐍</div><div class="card-title">Yılan Oyunu</div></div>
+      <div class="card" onclick="selectApp(3)"><div class="card-icon">🤖</div><div class="card-title">AI Agent Studio</div></div>
+      <div class="card" onclick="selectApp(4)"><div class="card-icon">📱</div><div class="card-title">Android 16 OS</div></div>
+      <div class="card" onclick="selectApp(5)"><div class="card-icon">🍏</div><div class="card-title">Nugget iOS Tool</div></div>
+      <div class="card" onclick="selectApp(6)"><div class="card-icon">🔐</div><div class="card-title">Kripto & Kod</div></div>
+      <div class="card" onclick="selectApp(7)"><div class="card-icon">📊</div><div class="card-title">Sistem Monitörü</div></div>
+      <div class="card" onclick="selectApp(8)"><div class="card-icon">🎯</div><div class="card-title">Refleks Oyunu</div></div>
     </div>
   </main>
 
   <div class="hero-info">
-    <div class="hero-title" id="hero-title">AI Agent Studio</div>
-    <div class="hero-desc" id="hero-desc">2026 trendi AI kodlama ajanları (Claude Code, Cursor, OpenCode) için hazır sistem komutları ve prompt üreteci.</div>
+    <div class="hero-title" id="hero-title">Cloud Terminal</div>
+    <div class="hero-desc" id="hero-desc">sudo apt install/upgrade, git clone, curl -fsSL ve paket kurulumu destekleyen Linux kabuğu.</div>
     <button class="btn-launch" onclick="openCurrentApp()">Başlat</button>
   </div>
 
@@ -60,6 +45,7 @@
     </div>
   </div>
 
+  <script src="tools.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
