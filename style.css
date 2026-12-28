@@ -1,74 +1,21 @@
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-body {
-  background: radial-gradient(circle at top right, #500707, #090202 72%);
-  color: #fff; height: 100vh; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
-.tabs { display: flex; gap: 25px; font-size: 1.1rem; font-weight: 600; }
-.tab { opacity: 0.6; cursor: pointer; }
-.tab.active { opacity: 1; text-shadow: 0 0 15px #ef4444; color: #fca5a5; }
-.status-bar { display: flex; align-items: center; gap: 15px; font-size: 1rem; color: #fecaca; }
-.profile-badge { background: rgba(239,68,68,0.15); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(239,68,68,0.4); }
-main { padding: 0 40px; }
-.cards-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; padding: 15px 0; }
-.card {
-  height: 135px; border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px);
-  border: 2px solid rgba(239, 68, 68, 0.2);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  cursor: pointer; transition: 0.25s; text-align: center; padding: 10px;
-}
-.card:hover, .card.selected {
-  transform: scale(1.06); border-color: #ef4444;
-  box-shadow: 0 0 25px rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.2);
-}
-.card-icon { font-size: 2.3rem; margin-bottom: 6px; }
-.card-title { font-size: 0.85rem; font-weight: 600; }
-.hero-info { padding: 10px 40px 40px; max-width: 720px; }
-.hero-title { font-size: 2.3rem; font-weight: 700; margin-bottom: 8px; color: #fee2e2; }
-.hero-desc { color: #fca5a5; font-size: 1rem; margin-bottom: 20px; line-height: 1.5; }
-.btn-launch {
-  background: #ef4444; color: #fff; border: none; padding: 12px 32px;
-  font-size: 1.05rem; font-weight: 700; border-radius: 30px; cursor: pointer;
-  box-shadow: 0 0 20px rgba(239,68,68,0.5);
-}
-.btn-launch:hover { transform: scale(1.05); background: #dc2626; }
-.modal {
-  display: none; position: fixed; inset: 0; background: rgba(10, 2, 2, 0.92);
-  backdrop-filter: blur(20px); z-index: 100; padding: 25px;
-  align-items: center; justify-content: center;
-}
-.modal.open { display: flex; }
-.modal-box {
-  background: #140707; border: 1px solid #7f1d1d; border-radius: 24px;
-  width: 100%; max-width: 700px; padding: 26px; position: relative; max-height: 90vh; overflow-y: auto;
-}
-.close-btn {
-  position: absolute; top: 18px; right: 22px; background: #ef4444; color: #fff;
-  border: none; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-weight: bold;
-}
-.phone-frame {
-  width: 265px; height: 410px; background: #1c1010; border: 8px solid #000;
-  border-radius: 36px; margin: 15px auto 0; padding: 16px;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.android-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.app-icon {
-  background: rgba(239,68,68,0.15); padding: 10px 4px; border-radius: 14px;
-  text-align: center; cursor: pointer; font-size: 0.8rem; border: 1px solid rgba(239,68,68,0.3);
-}
-.app-icon:hover { background: #ef4444; color: #fff; }
-.tweak-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #450a0a; }
-.plist-output {
-  background: #090202; color: #f87171; padding: 12px; border-radius: 12px;
-  font-family: monospace; font-size: 0.85rem; margin-top: 15px; white-space: pre-wrap; border: 1px solid #7f1d1d;
-}
-#game-area {
-  width: 100%; height: 220px; background: #090202; border-radius: 16px;
-  position: relative; margin-top: 15px; overflow: hidden; border: 1px solid #7f1d1d;
-}
-#target {
-  width: 45px; height: 45px; background: #ef4444; border-radius: 50%;
-  position: absolute; cursor: pointer; box-shadow: 0 0 18px #ef4444;
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:radial-gradient(circle at top right,#500707,#090202 72%);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;flex-wrap:wrap;gap:10px}
+.tab{font-weight:700;cursor:pointer;color:#fca5a5}
+.status{display:flex;gap:12px;align-items:center}
+.badge{background:rgba(239,68,68,.2);padding:6px 14px;border-radius:20px;border:1px solid #ef4444;font-size:.9rem}
+main{padding:0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.card{height:110px;border-radius:18px;background:rgba(255,255,255,.05);border:2px solid rgba(239,68,68,.25);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;transition:.2s;text-align:center;padding:8px}
+.card:hover,.card.sel{transform:scale(1.05);border-color:#ef4444;box-shadow:0 0 20px rgba(239,68,68,.6);background:rgba(239,68,68,.22)}
+.hero{padding:15px 28px 35px;max-width:720px}
+.hero h1{font-size:2rem;color:#fee2e2;margin-bottom:6px}
+.hero p{color:#fca5a5;margin-bottom:18px}
+.btn{background:#ef4444;color:#fff;border:none;padding:11px 26px;border-radius:25px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,2,2,.92);backdrop-filter:blur(15px);z-index:99;padding:15px;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.box{background:#140707;border:1px solid #7f1d1d;border-radius:20px;width:100%;max-width:680px;padding:22px;position:relative;max-height:90vh;overflow-y:auto}
+.close{position:absolute;top:14px;right:18px;background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.out{background:#070202;color:#f87171;padding:12px;border-radius:10px;font-family:monospace;font-size:.85rem;margin-top:12px;white-space:pre-wrap;border:1px solid #7f1d1d}
+.inp{width:100%;padding:9px;border-radius:8px;background:#260a0a;color:#fff;border:1px solid #ef4444;margin-top:10px}
+.phone{width:250px;height:360px;background:#1c1010;border:6px solid #000;border-radius:28px;margin:10px auto 0;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
